@@ -1,0 +1,1 @@
+# Installasjon og konfigurasjon av Linux.
