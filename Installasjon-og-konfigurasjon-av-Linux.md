@@ -1,11 +1,11 @@
 # Installasjon og konfigurasjon av Linux.
 
-##Grub
+## Grub
 * sudo yum install epel-release
 * sudo yum --enablerepo epel install ntfs-3g
 * sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 
-##MariaDB
+## MariaDB
 * sudo yum install mariadb
 * sudo yum install mariadb-server
 * systemctl status mariadb
