@@ -1,3 +1,4 @@
+#+BEGIN_SRC
 block
   target: %%REJECT%%
   icmp-block-inversion: no
@@ -130,6 +131,6 @@ work
   forward-ports: 
   source-ports: 
   icmp-blocks: 
-  rich rules: 
-	
+  rich rules:
+#+END_SRC
 
