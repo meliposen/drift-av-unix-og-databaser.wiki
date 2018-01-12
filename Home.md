@@ -4,7 +4,7 @@ Emnet skal gi studentene grunnleggende kunnskaper om installasjon, administrasjo
 
 ## Innhold
 
-- Installasjon og konfigurasjon av Linux.
+- [Installasjon og konfigurasjon av Linux.](https://github.com/meliposen/drift-av-unix-og-databaser/wiki/Installasjon-og-konfigurasjon-av-Linux)
 - Unix/Linux systemadministrasjon, inkludert sikkerhetskopiering, skriverhåndtering etc.
 - Håndtering av operativsystemet og systemkomponenter
 - Installasjon og konfigurasjon av programvare og databasetjener
