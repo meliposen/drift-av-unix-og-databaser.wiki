@@ -1,4 +1,6 @@
-* sudo yum install mariadb
+```bash
+sudo yum install mariadb
+```
 * sudo yum install mariadb-server
 * systemctl status mariadb
   * Viser status
