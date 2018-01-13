@@ -1,7 +1,11 @@
  # Install and setup MariaDB
 ```bash
+#CentOS 7
 sudo yum install mariadb
 sudo yum install mariadb-server
+
+#
+
 systemctl status mariadb         # Viser status
 systemctl enable mariadb
 systemctl start mariadb
