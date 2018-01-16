@@ -58,6 +58,8 @@ max_connections=200
 sql-mode = NO_AUTO_CREATE_USER
 
 [mysqld_safe]
-log-error=/var/log/mysql-error.log
-pid-file=/var/run/mysqld/mysqld.pid
+log-error=/var/log/mariadb/mariadb.log
+pid-file=/var/run/mariadb/mariadb.pid
+# log-error=/var/log/mysql-error.log
+# pid-file=/var/run/mysqld/mysqld.pid
 ```
