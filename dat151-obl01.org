@@ -1,4 +1,4 @@
-#+INCLUDE: "./preambleNO.org"
+#+INCLUDE: "https://github.com/meliposen/drift-av-unix-og-databaser/blob/master/assignments/obl/preambleNO.org"
 #+TITLE:  Dat151 - Obligatorisk 1
 #+AUTHOR: Joakim Vindenes, Torstein Levesund
 #+DATE: 25. januar 2018
