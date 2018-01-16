@@ -9,5 +9,18 @@
 * Task 1: DBMS statements and utilities
 Create some tables as a normal database user (i.e. not root), insert some test data into the tables, and test the following commands and/or utilities one by one. Document the input and output, and explain what you did in your words.
 
+(Note that some commands or tools have a requirement on the storage engine, so make sure that you have a table with the correct engine.)
+
 ** Løsningsforslag
+
+1. Convert a table to InnoDB, and to MyISAM
+2. SHOW INDEX
+3. ANALYZE TABLE
+4. CHECK TABLE
+5. REPAIR TABLE
+6. OPTIMIZE TABLE
+7. CHECKSUM TABLE
+8. innochecksum
+9. myisamchk
+
 
