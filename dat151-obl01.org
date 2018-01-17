@@ -27,9 +27,9 @@ Create some tables as a normal database user (i.e. not root), insert some test d
 * Task 2: Normalisation
 #+BEGIN_SRC text
   EMP_PROJ_HOURS             
- +------+----------+-------+
- | _SSN_|_PNUMBER_ | HOURS |
- +------+----------+-------+
+ |-------+-----------+-------|
+ | _SSN_ | _PNUMBER_ | HOURS |
+ |-------+-----------+-------|
 #+END_SRC
 
 #+BEGIN_SRC text
@@ -68,48 +68,83 @@ Which normal form does it currently conform to? Normalize it to 3NF if it does n
 
 * Task 4: Normalisation & Denormalisation
 
-- [ ] SNR :: Student number
-- [ ] SNAME :: Student name
-- [ ] NIN :: National identification number (Birth Number)
-- [ ] HADDR :: Home address
-- [ ] SADDR :: Semester address
-- [ ] SPHONE :: Student phone number
-- [ ] FNAME :: Faculty name
-- [ ] FCODE :: Faculty code
-- [ ] FADDR :: Faculty adress
-- [ ] FPHONE :: Faculty phone
-- [ ] CYEAR :: Year course is taught
-- [ ] CCODE :: Course code
-- [ ] CNAME :: Course name
-- [ ] BDATE :: Birth date
-- [ ] GENDER :: Gender
+- [X] SNR :: Student number
+- [X] SNAME :: Student name
+- [X] NIN :: National identification number (Birth Number)
+- [X] HADDR :: Home address
+- [X] SADDR :: Semester address
+- [X] SPHONE :: Student phone number
+- [X] BDATE :: Birth date
+- [X] GENDER :: Gender
+- [X] GRADE :: Student grade
+- [X] FNAME :: Faculty name
+- [X] FCODE :: Faculty code
+- [X] FADDR :: Faculty adress
+- [X] FPHONE :: Faculty phone
+- [X] CYEAR :: Year course is taught
+- [X] CCODE :: Course code
+- [X] CNAME :: Course name
+- [X] CHOURS :: Course hours
+- [X] TEACHER :: Teacher name
 - [ ] SYEAR :: Progress of the studies (1st, 2nd, 3rd)
-- [ ] SPROG_ID :: Study program ID
-- [ ] SPROG_NAME :: Name of study program (Computing, Chemisty, etc)
-- [ ] LEVEL :: Study level (Bachelor, Master, Phd)
-- [ ] GRADE :: Student grade
-- [ ] CHOURS :: Course hours
-- [ ] TEACHER :: Teacher name
+- [X] SPROG_ID :: Study program ID
+- [X] SPROG_NAME :: Name of study program (Computing, Chemisty, etc)
+- [X] LEVEL :: Study level (Bachelor, Master, Phd)
 
 Tables
 - [X] STUDENT
-- [ ] FACULTY
-- [ ] COURSE_SCHEDULE
-- [ ] COURSE
-- [ ] GRADES
-- [ ] STUDY_PROGRAM
-- [ ] COURSE_ENROLLMENT
+- [X] GRADES
+- [X] FACULTY
+- [X] STUDY_PROGRAM
+- [X] COURSE
+- [X] COURSE_SCHEDULE
+- [X] COURSE_ENROLLMENT
 
 #+BEGIN_SRC text
  STUDENT
-|-------+-------+-----+-------+-------+--------|
-| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE |
-|-------+-------+-----+-------+-------+--------|
+|-------+-------+-----+-------+-------+--------+--------+-------|
+| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE | GENDER | BDATE |
+|-------+-------+-----+-------+-------+--------+--------+-------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ GRADES
+|---------+-------+---------+-------|
+| _CCODE_ | _SNR_ | _CYEAR_ | GRADE |
+|---------+-------+---------+-------|
 #+END_SRC
 
 #+BEGIN_SRC text
  FACULTY
-|-------+-------+-----+-------+-------+--------|
-| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE |
-|-------+-------+-----+-------+-------+--------|
+|---------+-------+-------+--------|
+| _FCODE_ | FNAME | FADDR | FPHONE |
+|---------+-------+-------+--------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ STUDY_PROGRAM
+|------------+------------+-------+-------|
+| _SPROG_ID_ | SPROG_NAME | LEVEL | FCODE |
+|------------+------------+-------+-------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ COURSE
+|---------+-------+-------+----------|
+| _CCODE_ | CNAME | LEVEL | SPROG_ID |
+|---------+-------+-------+----------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ COURSE_SCHEDULE
+|---------+---------+---------+--------|
+| _CCODE_ | _CYEAR_ | TEACHER | CHOURS |
+|---------+---------+---------+--------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ COURSE_ENROLLMENT
+|-------+-------+-------|
+| _NIN_ | CCODE | CYEAR |
+|-------+-------+-------|
 #+END_SRC
