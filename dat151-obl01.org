@@ -68,30 +68,41 @@ Which normal form does it currently conform to? Normalize it to 3NF if it does n
 
 * Task 4: Normalisation & Denormalisation
 
-- SNR :: Student number
-- SNAME :: Student name
-- NIN :: National identification number (Birth Number)
-- HADDR :: Home address
-- SADDR :: Semester address 
-- SPHONE :: Phone number
-- FNAME :: Faculty name
-- FCODE :: Faculty code
-- FADDR :: Faculty adress
-- FPHONE :: Faculty phone
-- CYEAR :: Year course is taught
-- CCODE :: Course code
-- CNAME :: Course name
-- BDATE :: Birth date
-- GENDER :: Gender
-- YEAR :: Progress of the studies (1st, 2nd, 3rd)
-- SPROG_ID :: Study program ID
-- SPROG_NAME :: Name of study program (Computing, Chemisty, etc)
-- LEVEL :: Study level (Bachelor, Master, Phd)
-- GRADE :: Student grade
-- HOURS ::
-- TEACHER ::
+- [ ] SNR :: Student number
+- [ ] SNAME :: Student name
+- [ ] NIN :: National identification number (Birth Number)
+- [ ] HADDR :: Home address
+- [ ] SADDR :: Semester address 
+- [ ] SPHONE :: Phone number
+- [ ] FNAME :: Faculty name
+- [ ] FCODE :: Faculty code
+- [ ] FADDR :: Faculty adress
+- [ ] FPHONE :: Faculty phone
+- [ ] CYEAR :: Year course is taught
+- [ ] CCODE :: Course code
+- [ ] CNAME :: Course name
+- [ ] BDATE :: Birth date
+- [ ] GENDER :: Gender
+- [ ] SYEAR :: Progress of the studies (1st, 2nd, 3rd)
+- [ ] SPROG_ID :: Study program ID
+- [ ] SPROG_NAME :: Name of study program (Computing, Chemisty, etc)
+- [ ] LEVEL :: Study level (Bachelor, Master, Phd)
+- [ ] GRADE :: Student grade
+- [ ] CHOURS :: Course hours
+- [ ] TEACHER :: Teacher name
 
 Tables
-- STUDENT
-- FACULTY
-- COURSE_SCHEDULE
+- [X] STUDENT
+- [ ] FACULTY
+- [ ] COURSE_SCHEDULE
+- [ ] COURSE
+- [ ] GRADES
+- [ ] STUDY_PROGRAM
+- [ ] COURSE_ENROLLMENT
+
+#+BEGIN_SRC text
+ STUDENT
+|-------+-------+-----+-------+---|
+| _SNR_ | SNAME | NIN | HADDR |   |
+|-------+-------+-----+-------+---|
+#+END_SRC
