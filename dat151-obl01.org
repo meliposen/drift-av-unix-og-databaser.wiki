@@ -23,4 +23,7 @@ Create some tables as a normal database user (i.e. not root), insert some test d
 8. innochecksum
 9. myisamchk
 
+* Task 2: Normalisation
+
+* Task 4: Normalisation & Denormalisation
 
