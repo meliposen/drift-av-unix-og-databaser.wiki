@@ -72,8 +72,8 @@ Which normal form does it currently conform to? Normalize it to 3NF if it does n
 - [ ] SNAME :: Student name
 - [ ] NIN :: National identification number (Birth Number)
 - [ ] HADDR :: Home address
-- [ ] SADDR :: Semester address 
-- [ ] SPHONE :: Phone number
+- [ ] SADDR :: Semester address
+- [ ] SPHONE :: Student phone number
 - [ ] FNAME :: Faculty name
 - [ ] FCODE :: Faculty code
 - [ ] FADDR :: Faculty adress
@@ -102,7 +102,14 @@ Tables
 
 #+BEGIN_SRC text
  STUDENT
-|-------+-------+-----+-------+---|
-| _SNR_ | SNAME | NIN | HADDR |   |
-|-------+-------+-----+-------+---|
+|-------+-------+-----+-------+-------+--------|
+| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE |
+|-------+-------+-----+-------+-------+--------|
+#+END_SRC
+
+#+BEGIN_SRC text
+ FACULTY
+|-------+-------+-----+-------+-------+--------|
+| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE |
+|-------+-------+-----+-------+-------+--------|
 #+END_SRC
