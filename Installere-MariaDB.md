@@ -42,7 +42,11 @@ mysql -u root -p
 MariaDB will look in all of the above locations, in order, even if has already found a my.cnf file, and it's possible for more than one my.cnf file to exist. For example, you can have a my.cnf file in /etc/mysql/my.cnf with global settings for all servers, and then another my.cnf file in the user's home directory, ~/my.cnf, which will add further (or overwrite) settings specific only to that user.
 
 ```bash
+# CentOS 7
 sudo emacs /etc/my.cnf &
+
+# Ubuntu 17.10
+sudo emacs /etc/mysql/my.cnf
 ```
 
 ```
