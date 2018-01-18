@@ -8,9 +8,9 @@ sudo yum install mariadb-server
 sudo apt-get install mariadb-client mariadb-server
 ```
 ```bash
-systemctl status mariadb
-systemctl enable mariadb
-systemctl start mariadb
+sudo systemctl status mariadb
+sudo systemctl enable mariadb
+sudo systemctl start mariadb
 ```
 
 ```bash
@@ -33,7 +33,7 @@ Når man kjører mysql_secure_installation får man disse spørsmålene (svarene
 
 ```bash
 # log in as root
-mysql -u root -p
+sudo mysql -u root -p
 ```
 
 ## editing MariaDB my.cnf file
