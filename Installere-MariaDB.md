@@ -50,6 +50,7 @@ sudo emacs /etc/mysql/my.cnf
 ```
 
 ```
+# CentOS 7
 [client]
 default-character-set=utf8mb4
 
