@@ -9,11 +9,16 @@ sudo yum install mariadb-server
 sudo apt-get install mariadb-client mariadb-server
 ```
 ```bash
-systemctl status mariadb                      # Viser status
+systemctl status mariadb
 systemctl enable mariadb
 systemctl start mariadb
-sudo mysqladmin --user=root password "secretpasswd"   # set mariadb-root password to "secretpasswd"
-sudo mysql_secure_installation               # start "secure installation" script 
+```
+
+```bash
+# set mariadb-root password to "secretpasswd"
+sudo mysqladmin --user=root password "secretpasswd"
+# start "secure installation" script  
+sudo mysql_secure_installation
 ```
 Når man kjører mysql_secure_installation får man disse spørsmålene (svarene gjelder for lab):
 - Change the root password? [Y/n]
