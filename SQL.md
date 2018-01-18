@@ -1,5 +1,5 @@
 ```sql
-CREATE USER 'user1'@'localhost' IDENTIFIED BY 'abc';
+CREATE USER 'user1'@'localhost' IDENTIFIED BY 'secretpasswd';
 GRANT ALL PRIVILEGES ON *.* TO 'user1'@'localhost' WITH GRANT OPTION;
 CREATE DATABASE privBase;
 --show list of users
