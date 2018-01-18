@@ -67,26 +67,109 @@ INSERT INTO Customers (
 #+END_SRC
 
 - 1. Convert a table to InnoDB, and to MyISAM
-
+  - Set Persons to InnoDB
+  - Set MyISAM to MyISAM
 #+BEGIN_SRC sql 
 -- MariaDB [privBase]> 
 ALTER TABLE Persons ENGINE=InnoDB;
 -- Query OK, 0 rows affected (0.09 sec)
 -- Records: 0  Duplicates: 0  Warnings: 0
-#+END_SRC
-
-#+BEGIN_SRC sql 
+ 
 -- MariaDB [privBase]> 
 ALTER TABLE Customers ENGINE=MyISAM;
 -- Query OK, 1 row affected (0.06 sec)
 -- Records: 1  Duplicates: 0  Warnings: 0
 #+END_SRC
 
-2. SHOW INDEX
-3. ANALYZE TABLE
-4. CHECK TABLE
-5. REPAIR TABLE
-6. OPTIMIZE TABLE
+- 2. SHOW INDEX
+
+#+BEGIN_SRC sql
+-- MariaDB [privBase]> 
+show index from Persons;
+-- Empty set (0.00 sec)
+
+-- MariaDB [privBase]> 
+show index from Customers;
+-- Empty set (0.00 sec)
+#+END_SRC
+
+- 3. ANALYZE TABLE
+#+BEGIN_SRC sql
+-- MariaDB [privBase]> 
+ANALYZE TABLE Persons;
++------------------+---------+----------+----------+
+| Table            | Op      | Msg_type | Msg_text |
++------------------+---------+----------+----------+
+| privBase.Persons | analyze | status   | OK       |
++------------------+---------+----------+----------+
+-- 1 row in set (0.03 sec)
+
+-- MariaDB [privBase]> 
+analyze table Customers;
++--------------------+---------+----------+----------+
+| Table              | Op      | Msg_type | Msg_text |
++--------------------+---------+----------+----------+
+| privBase.Customers | analyze | status   | OK       |
++--------------------+---------+----------+----------+
+-- 1 row in set (0.00 sec)
+#+END_SRC
+
+- 4. CHECK TABLE
+#+BEGIN_SRC sql
+MariaDB [privBase]> CHECK TABLE Persons;
++------------------+-------+----------+----------+
+| Table            | Op    | Msg_type | Msg_text |
++------------------+-------+----------+----------+
+| privBase.Persons | check | status   | OK       |
++------------------+-------+----------+----------+
+1 row in set (0.01 sec)
+
+MariaDB [privBase]> CHECK TABLE Customers;
++--------------------+-------+----------+----------+
+| Table              | Op    | Msg_type | Msg_text |
++--------------------+-------+----------+----------+
+| privBase.Customers | check | status   | OK       |
++--------------------+-------+----------+----------+
+1 row in set (0.00 sec)
+#+END_SRC
+
+- 5. REPAIR TABLE
+#+BEGIN_SRC sql
+MariaDB [privBase]> REPAIR TABLE Customers;
++--------------------+--------+----------+----------+
+| Table              | Op     | Msg_type | Msg_text |
++--------------------+--------+----------+----------+
+| privBase.Customers | repair | status   | OK       |
++--------------------+--------+----------+----------+
+1 row in set (0.00 sec)
+
+MariaDB [privBase]> REPAIR TABLE Persons;
++------------------+--------+----------+---------------------------------------------------------+
+| Table            | Op     | Msg_type | Msg_text                                                |
++------------------+--------+----------+---------------------------------------------------------+
+| privBase.Persons | repair | note     | The storage engine for the table doesn't support repair |
++------------------+--------+----------+---------------------------------------------------------+
+1 row in set (0.01 sec)
+#+END_SRC
+- 6. OPTIMIZE TABLE
+#+BEGIN_SRC sql
+MariaDB [privBase]> OPTIMIZE TABLE Persons;
++------------------+----------+----------+-------------------------------------------------------------------+
+| Table            | Op       | Msg_type | Msg_text                                                          |
++------------------+----------+----------+-------------------------------------------------------------------+
+| privBase.Persons | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| privBase.Persons | optimize | status   | OK                                                                |
++------------------+----------+----------+-------------------------------------------------------------------+
+2 rows in set (0.12 sec)
+
+MariaDB [privBase]> OPTIMIZE TABLE Customers;
++--------------------+----------+----------+----------+
+| Table              | Op       | Msg_type | Msg_text |
++--------------------+----------+----------+----------+
+| privBase.Customers | optimize | status   | OK       |
++--------------------+----------+----------+----------+
+1 row in set (0.01 sec)
+#+END_SRC
 7. CHECKSUM TABLE
 8. innochecksum
 9. myisamchk
