@@ -3,13 +3,31 @@
 #CentOS 7
 sudo yum install mariadb
 sudo yum install mariadb-server
-
-#
-
-systemctl status mariadb         # Viser status
+```
+```bash
+#Ubuntu 17.10
+sudo apt-get install mariadb-client mariadb-server
+```
+```bash
+systemctl status mariadb                      # Viser status
 systemctl enable mariadb
 systemctl start mariadb
-mysql_secure_installation
+sudo mysqladmin --user=root password "secretpasswd"   # set mariadb-root password to "secretpasswd"
+sudo mysql_secure_installation               # start "secure installation" script 
+```
+Når man kjører mysql_secure_installation får man disse spørsmålene (svarene gjelder for lab):
+- Change the root password? [Y/n]
+  - Yes
+- Remove anonymous users? [Y/n]
+  - yes
+- Disallow root login remotely? [Y/n] 
+  - no
+- Remove test database and access to it? [Y/n] 
+  - yes
+- Reload privilege tables now? [Y/n]
+  - yes
+
+```bash
 # log in as root
 mysql -u root -p
 ```
