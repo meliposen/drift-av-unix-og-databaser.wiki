@@ -14,7 +14,15 @@ Create some tables as a normal database user (i.e. not root), insert some test d
 
 ** Løsningsforslag
 
-1. Convert a table to InnoDB, and to MyISAM
+*Insert some test data:*
+
+
+- 1. Convert a table to InnoDB, and to MyISAM
+
+MariaDB [privBase]> ALTER TABLE Persons ENGINE=InnoDB;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
 2. SHOW INDEX
 3. ANALYZE TABLE
 4. CHECK TABLE
