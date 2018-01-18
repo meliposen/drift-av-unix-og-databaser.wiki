@@ -3,8 +3,7 @@
 #CentOS 7
 sudo yum install mariadb
 sudo yum install mariadb-server
-```
-```bash
+
 #Ubuntu 17.10
 sudo apt-get install mariadb-client mariadb-server
 ```
