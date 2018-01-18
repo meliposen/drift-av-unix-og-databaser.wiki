@@ -14,7 +14,67 @@ Create some tables as a normal database user (i.e. not root), insert some test d
 
 ** Løsningsforslag
 
-1. Convert a table to InnoDB, and to MyISAM
+*Insert some test data:*
+
+#+BEGIN_SRC sql
+CREATE DATABASE privBase;
+
+-- Create table
+CREATE TABLE Persons (
+    PersonID int,
+    LastName varchar(255),
+    FirstName varchar(255),
+    Address varchar(255),
+    City varchar(255)
+);
+
+-- insert data into table
+INSERT INTO Persons (
+    PersonID, 
+    LastName, 
+    FirstName, 
+    Address, 
+    City) 
+    VALUES (
+        '1',
+        'Jensen',
+        'Jens',
+        'Jensegaten',
+        'Jensby');
+
+CREATE TABLE Customers (
+    CustomerName varchar(255),
+    ContactName varchar(255), 
+    Address varchar(255), 
+    City varchar(255), 
+    PostalCode int, 
+    Country varchar(255) );
+
+INSERT INTO Customers (
+    CustomerName, 
+    ContactName, 
+    Address, 
+    City, 
+    PostalCode, 
+    Country)
+    VALUES (
+        'Cardinal', 
+        'Tom B. Erichsen', 
+        'Skagen 21', 
+        'Stavanger', 
+        '4006', 
+        'Norway');
+#+END_SRC
+
+- 1. Convert a table to InnoDB, and to MyISAM
+
+#+BEGIN_SRC sql 
+-- MariaDB [privBase]> 
+ALTER TABLE Persons ENGINE=InnoDB;
+-- Query OK, 0 rows affected (0.09 sec)
+-- Records: 0  Duplicates: 0  Warnings: 0
+#+END_SRC
+
 2. SHOW INDEX
 3. ANALYZE TABLE
 4. CHECK TABLE
