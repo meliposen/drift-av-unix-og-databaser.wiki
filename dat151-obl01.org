@@ -16,7 +16,6 @@ Create some tables as a normal database user (i.e. not root), insert some test d
 
 *Insert some test data:*
 
-<<<<<<< HEAD
 #+BEGIN_SRC sql
 CREATE DATABASE privBase;
 
@@ -75,14 +74,13 @@ ALTER TABLE Persons ENGINE=InnoDB;
 -- Query OK, 0 rows affected (0.09 sec)
 -- Records: 0  Duplicates: 0  Warnings: 0
 #+END_SRC
-=======
 
-- 1. Convert a table to InnoDB, and to MyISAM
-
-MariaDB [privBase]> ALTER TABLE Persons ENGINE=InnoDB;
-Query OK, 0 rows affected (0.09 sec)
-Records: 0  Duplicates: 0  Warnings: 0
->>>>>>> 31e5cffc22d2ce787333b835204e7ca1113cddaf
+#+BEGIN_SRC sql 
+-- MariaDB [privBase]> 
+ALTER TABLE Customers ENGINE=MyISAM;
+-- Query OK, 1 row affected (0.06 sec)
+-- Records: 1  Duplicates: 0  Warnings: 0
+#+END_SRC
 
 2. SHOW INDEX
 3. ANALYZE TABLE
