@@ -1,0 +1,9 @@
+#+INCLUDE: "~/preamble/preambleNO.org"
+#+TITLE:  Dat151 - Obligatorisk 3
+#+AUTHOR: Joakim Vindenes, Torstein Levesund
+#+DATE: 5. februar 2018
+#+OPTIONS: toc:nil
+#+ATTR_LaTeX: :center nil
+#+LaTeX: \thispagestyle{empty}
+\clearpage
+
