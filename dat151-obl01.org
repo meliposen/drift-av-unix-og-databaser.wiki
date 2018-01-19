@@ -54,8 +54,10 @@ ALTER TABLE Employees ENGINE=MyISAM;
 Query OK, 4 rows affected (0.01 sec)               
 Records: 4  Duplicates: 0  Warnings: 0
 #+END_SRC
-
+Vi endret databasemotoren, fikk tilbake statusmeldinger om at operasjonen var vellykket.
 ** SHOW INDEX
+
+Vi ser at begge tabellene har index-type BTREE.
 
 #+BEGIN_SRC sql
 SHOW INDEX FROM Persons\G
@@ -94,6 +96,9 @@ Index_comment:
 #+END_SRC
 
 ** ANALYZE TABLE
+
+Analyserer tabellene og lager ny statistikk for nøkkeldistribusjon, til bruk av index.
+
 #+BEGIN_SRC sql
 ANALYZE TABLE Persons;
 +------------------+---------+----------+----------+
@@ -113,6 +118,9 @@ ANALYZE TABLE Employees;
 #+END_SRC
 
 ** CHECK TABLE
+
+Ser etter feil i databasestrukturen.
+
 #+BEGIN_SRC sql
 CHECK TABLE Persons;
 +------------------+-------+----------+----------+
@@ -132,6 +140,8 @@ CHECK TABLE Employees;
 #+END_SRC
 
 ** REPAIR TABLE
+Se etter feil og prøv å rette feilen.
+
 #+BEGIN_SRC sql
 REPAIR TABLE Persons\G
 *************************** 1. row ***************************
@@ -151,6 +161,10 @@ REPAIR TABLE Employees;
 #+END_SRC
 
 ** OPTIMIZE TABLE
+
+Kan enten defragmentere fysiske data, og kan oppdatere index.
+InnoDB, støtter ikke dette.
+
 #+BEGIN_SRC sql
 OPTIMIZE TABLE Persons\G
 *************************** 1. row ***************************
@@ -194,7 +208,7 @@ CHECKSUM TABLE Persons;
 #+END_SRC
 ** innochecksum
 
-- innochecksum :: offline InnoDB file checksum utility
+- innochecksum :: offline InnoDB file checksum utility 
 
 #+BEGIN_SRC sh
 innochecksum [options] file_name
