@@ -7,3 +7,10 @@
 #+LaTeX: \thispagestyle{empty}
 \clearpage
 
+* The Filesystem
+** Filesystem basics
+** File attributes and permissions
+
+* Software installation and management
+** Package management systems and lower level package management
+** High-level package management
