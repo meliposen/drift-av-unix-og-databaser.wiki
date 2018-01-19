@@ -7,174 +7,283 @@
 #+LaTeX: \thispagestyle{empty}
 \clearpage
 
-* Task 1: DBMS statements and utilities
+* DBMS statements and utilities
 Create some tables as a normal database user (i.e. not root), insert some test data into the tables, and test the following commands and/or utilities one by one. Document the input and output, and explain what you did in your words.
 
 (Note that some commands or tools have a requirement on the storage engine, so make sure that you have a table with the correct engine.)
 
-** Løsningsforslag
-
 *Insert some test data:*
 
 #+BEGIN_SRC sql
-CREATE DATABASE privBase;
-
--- Create table
+DROP TABLE IF EXISTS Persons;
 CREATE TABLE Persons (
-    PersonID int,
-    LastName varchar(255),
-    FirstName varchar(255),
-    Address varchar(255),
-    City varchar(255)
-);
+  ID TINYINT(3) UNSIGNED NOT NULL AUTO_INCREMENT,
+  First_Name VARCHAR(25) NOT NULL,
+  Last_Name VARCHAR(25) NOT NULL,
+  PRIMARY KEY (ID)
+) ENGINE=MyISAM;
 
--- insert data into table
-INSERT INTO Persons (
-    PersonID, 
-    LastName, 
-    FirstName, 
-    Address, 
-    City) 
-    VALUES (
-        '1',
-        'Jensen',
-        'Jens',
-        'Jensegaten',
-        'Jensby');
+DROP TABLE IF EXISTS Employees;
+CREATE TABLE Employees (
+  ID TINYINT(3) UNSIGNED NOT NULL AUTO_INCREMENT,
+  First_Name VARCHAR(25) NOT NULL,
+  Last_Name VARCHAR(25) NOT NULL,
+  PRIMARY KEY (ID)
+) ENGINE=InnoDB;
 
-CREATE TABLE Customers (
-    CustomerName varchar(255),
-    ContactName varchar(255), 
-    Address varchar(255), 
-    City varchar(255), 
-    PostalCode int, 
-    Country varchar(255) );
+INSERT INTO Persons (Last_Name, First_Name) VALUES ('Jensen','JensA');
+INSERT INTO Persons (Last_Name, First_Name) VALUES ('Jensen','JensB');
+INSERT INTO Persons (Last_Name, First_Name) VALUES ('Jensen','JensC');
+INSERT INTO Persons (Last_Name, First_Name) VALUES ('Jensen','JensD');
 
-INSERT INTO Customers (
-    CustomerName, 
-    ContactName, 
-    Address, 
-    City, 
-    PostalCode, 
-    Country)
-    VALUES (
-        'Cardinal', 
-        'Tom B. Erichsen', 
-        'Skagen 21', 
-        'Stavanger', 
-        '4006', 
-        'Norway');
+INSERT INTO Employees (Last_Name, First_Name) VALUES ('Jensen','JensE');
+INSERT INTO Employees (Last_Name, First_Name) VALUES ('Jensen','JensF');
+INSERT INTO Employees (Last_Name, First_Name) VALUES ('Jensen','JensG');
+INSERT INTO Employees (Last_Name, First_Name) VALUES ('Jensen','JensH');
 #+END_SRC
 
-- 1. Convert a table to InnoDB, and to MyISAM
-  - Set Persons to InnoDB
-  - Set MyISAM to MyISAM
+** Convert a table to InnoDB, and to MyISAM
+  - Convert the MyISAM table Persons to InnoDB.
+  - Convert the InnoDB table Employees to MyISAM.
 #+BEGIN_SRC sql 
--- MariaDB [privBase]> 
 ALTER TABLE Persons ENGINE=InnoDB;
--- Query OK, 0 rows affected (0.09 sec)
--- Records: 0  Duplicates: 0  Warnings: 0
- 
--- MariaDB [privBase]> 
-ALTER TABLE Customers ENGINE=MyISAM;
--- Query OK, 1 row affected (0.06 sec)
--- Records: 1  Duplicates: 0  Warnings: 0
+Query OK, 4 rows affected (0.01 sec)               
+Records: 4  Duplicates: 0  Warnings: 0
+
+ALTER TABLE Employees ENGINE=MyISAM;
+Query OK, 4 rows affected (0.01 sec)               
+Records: 4  Duplicates: 0  Warnings: 0
 #+END_SRC
 
-- 2. SHOW INDEX
+** SHOW INDEX
 
 #+BEGIN_SRC sql
--- MariaDB [privBase]> 
-show index from Persons;
--- Empty set (0.00 sec)
+SHOW INDEX FROM Persons\G
+*************************** 1. row ***************************
+        Table: Persons
+   Non_unique: 0
+     Key_name: PRIMARY
+ Seq_in_index: 1
+  Column_name: ID
+    Collation: A
+  Cardinality: 4
+     Sub_part: NULL
+       Packed: NULL
+         Null: 
+   Index_type: BTREE
+      Comment: 
+Index_comment: 
+1 row in set (0.00 sec)
 
--- MariaDB [privBase]> 
-show index from Customers;
--- Empty set (0.00 sec)
+SHOW INDEX FROM Employees\G
+*************************** 1. row ***************************
+        Table: Employees
+   Non_unique: 0
+     Key_name: PRIMARY
+ Seq_in_index: 1
+  Column_name: ID
+    Collation: A
+  Cardinality: 4
+     Sub_part: NULL
+       Packed: NULL
+         Null: 
+   Index_type: BTREE
+      Comment: 
+Index_comment: 
+1 row in set (0.01 sec)
 #+END_SRC
 
-- 3. ANALYZE TABLE
+** ANALYZE TABLE
 #+BEGIN_SRC sql
--- MariaDB [privBase]> 
 ANALYZE TABLE Persons;
 +------------------+---------+----------+----------+
 | Table            | Op      | Msg_type | Msg_text |
 +------------------+---------+----------+----------+
 | privBase.Persons | analyze | status   | OK       |
 +------------------+---------+----------+----------+
--- 1 row in set (0.03 sec)
+1 row in set (0.00 sec)
 
--- MariaDB [privBase]> 
-analyze table Customers;
+ANALYZE TABLE Employees;
 +--------------------+---------+----------+----------+
 | Table              | Op      | Msg_type | Msg_text |
 +--------------------+---------+----------+----------+
-| privBase.Customers | analyze | status   | OK       |
+| privBase.Employees | analyze | status   | OK       |
 +--------------------+---------+----------+----------+
--- 1 row in set (0.00 sec)
+1 row in set (0.00 sec)
 #+END_SRC
 
-- 4. CHECK TABLE
+** CHECK TABLE
 #+BEGIN_SRC sql
-MariaDB [privBase]> CHECK TABLE Persons;
+CHECK TABLE Persons;
 +------------------+-------+----------+----------+
 | Table            | Op    | Msg_type | Msg_text |
 +------------------+-------+----------+----------+
 | privBase.Persons | check | status   | OK       |
 +------------------+-------+----------+----------+
-1 row in set (0.01 sec)
+1 row in set (0.00 sec)
 
-MariaDB [privBase]> CHECK TABLE Customers;
+CHECK TABLE Employees;
 +--------------------+-------+----------+----------+
 | Table              | Op    | Msg_type | Msg_text |
 +--------------------+-------+----------+----------+
-| privBase.Customers | check | status   | OK       |
+| privBase.Employees | check | status   | OK       |
 +--------------------+-------+----------+----------+
 1 row in set (0.00 sec)
 #+END_SRC
 
-- 5. REPAIR TABLE
+** REPAIR TABLE
 #+BEGIN_SRC sql
-MariaDB [privBase]> REPAIR TABLE Customers;
+REPAIR TABLE Persons\G
+*************************** 1. row ***************************
+   Table: privBase.Persons
+      Op: repair
+Msg_type: note
+Msg_text: The storage engine for the table doesn't support repair
+1 row in set (0.00 sec)
+
+REPAIR TABLE Employees;
 +--------------------+--------+----------+----------+
 | Table              | Op     | Msg_type | Msg_text |
 +--------------------+--------+----------+----------+
-| privBase.Customers | repair | status   | OK       |
+| privBase.Employees | repair | status   | OK       |
 +--------------------+--------+----------+----------+
 1 row in set (0.00 sec)
-
-MariaDB [privBase]> REPAIR TABLE Persons;
-+------------------+--------+----------+---------------------------------------------------------+
-| Table            | Op     | Msg_type | Msg_text                                                |
-+------------------+--------+----------+---------------------------------------------------------+
-| privBase.Persons | repair | note     | The storage engine for the table doesn't support repair |
-+------------------+--------+----------+---------------------------------------------------------+
-1 row in set (0.01 sec)
 #+END_SRC
-- 6. OPTIMIZE TABLE
+
+** OPTIMIZE TABLE
 #+BEGIN_SRC sql
-MariaDB [privBase]> OPTIMIZE TABLE Persons;
-+------------------+----------+----------+-------------------------------------------------------------------+
-| Table            | Op       | Msg_type | Msg_text                                                          |
-+------------------+----------+----------+-------------------------------------------------------------------+
-| privBase.Persons | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
-| privBase.Persons | optimize | status   | OK                                                                |
-+------------------+----------+----------+-------------------------------------------------------------------+
-2 rows in set (0.12 sec)
+OPTIMIZE TABLE Persons\G
+*************************** 1. row ***************************
+   Table: privBase.Persons
+      Op: optimize
+Msg_type: note
+Msg_text: Table does not support optimize, doing recreate + analyze instead
+*************************** 2. row ***************************
+   Table: privBase.Persons
+      Op: optimize
+Msg_type: status
+Msg_text: OK
+2 rows in set (0.02 sec)
 
-MariaDB [privBase]> OPTIMIZE TABLE Customers;
-+--------------------+----------+----------+----------+
-| Table              | Op       | Msg_type | Msg_text |
-+--------------------+----------+----------+----------+
-| privBase.Customers | optimize | status   | OK       |
-+--------------------+----------+----------+----------+
+OPTIMIZE TABLE Employees;
++--------------------+----------+----------+-----------------------------+
+| Table              | Op       | Msg_type | Msg_text                    |
++--------------------+----------+----------+-----------------------------+
+| privBase.Employees | optimize | status   | Table is already up to date |
++--------------------+----------+----------+-----------------------------+
 1 row in set (0.01 sec)
-#+END_SRC
-7. CHECKSUM TABLE
-8. innochecksum
-9. myisamchk
 
-* Task 2: Normalisation
+#+END_SRC
+** CHECKSUM TABLE
+#+BEGIN_SRC sql
+CHECKSUM TABLE Persons;
++------------------+------------+
+| Table            | Checksum   |
++------------------+------------+
+| privBase.Persons | 1924609298 |
++------------------+------------+
+1 row in set (0.00 sec)
+
+CHECKSUM TABLE Persons;
++------------------+------------+
+| Table            | Checksum   |
++------------------+------------+
+| privBase.Persons | 1924609298 |
++------------------+------------+
+1 row in set (0.00 sec)
+#+END_SRC
+** innochecksum
+
+- innochecksum :: offline InnoDB file checksum utility
+
+#+BEGIN_SRC sh
+innochecksum [options] file_name
+#+END_SRC
+
+#+BEGIN_SRC sh
+cd /var/lib/mysql/privBase/
+
+[root@localhost privBase]# ls
+Employees.frm  Employees.MYI  db.opt  Employees.MYD  Persons.frm
+
+innochecksum -d Employees.frm 
+file Employees.frm = 8638 bytes (0 pages)...
+checking pages in range 0 to 18446744073709551615
+bytes read (8638) doesn't match universal page size (16384)
+
+innochecksum -d Employees.MYI 
+file Employees.MYI = 2048 bytes (0 pages)...
+checking pages in range 0 to 18446744073709551615
+bytes read (2048) doesn't match universal page size (16384)
+
+innochecksum -d Employees.MYD 
+file Employees.MYD = 80 bytes (0 pages)...
+checking pages in range 0 to 18446744073709551615
+bytes read (80) doesn't match universal page size (16384)
+
+innochecksum -d Persons.frm 
+file Persons.frm = 8638 bytes (0 pages)...
+checking pages in range 0 to 18446744073709551615
+bytes read (8638) doesn't match universal page size (16384)
+
+innochecksum -d db.opt 
+file db.opt = 65 bytes (0 pages)...
+checking pages in range 0 to 18446744073709551615
+bytes read (65) doesn't match universal page size (16384)
+#+END_SRC
+
+** myisamchk
+
+- myisamchk :: MyISAM table-maintenance utility
+
+#+BEGIN_SRC sh
+myisamchk [OPTIONS] tables[.MYI]
+#+END_SRC
+
+myisamchk should not be run while anyone is accessing any of the affected tables. It is also best to make a backup before running.
+
+#+BEGIN_SRC sh
+myisamchk Employees.MYI
+Checking MyISAM file: Employees.MYI
+Data records:       4   Deleted blocks:       0
+- check file-size
+- check record delete-chain
+- check key delete-chain
+- check index reference
+- check data record references index: 1
+- check record links
+#+END_SRC
+
+* Normalisation
+You can assume that ENAME is atomic. 
+What normal form does it currently conform to? Normalize it to 3NF if it does not currently conform to 3NF.
+
+
+| 1NF                                                                 |
+|---------------------------------------------------------------------|
+| A row is in first normal form if and only if all underlying domains |
+| contain atomic values only.                                         |
+
+- Relasjonstabellen oppfyller kravene til 1NF fordi alle ikke-nøkkel-attributter er atomiske. 
+
+| 2NF                                                                                |
+|------------------------------------------------------------------------------------|
+| A row is in second normal form if and only if it is in first normal form and every |
+| non-key attribute (i.e. not part of any candidate key) is fully dependent on a     |
+| candidate key (or on another non-key attribute).                                   |
+
+- ENAME er kun avhengig av SSN som er en delnøkkel. Derfor bryter relasjonstabellen med 2NF.
+
+| 3NF                                                                         |
+|-----------------------------------------------------------------------------|
+| A row is in third normal form if and only if it is in 2NF and every non-key |
+| attribute is nontransitively dependent (i.e. directly dependent) on the     |
+| primary key (PK).                                                           |
+
+- Siden tabellen bryter med 2NF bryter den også med 3NF.
+
+*Forslag til 3NF-løsning*
+
 #+BEGIN_SRC text
   EMP_PROJ_HOURS             
  |-------+-----------+-------|
@@ -196,11 +305,14 @@ MariaDB [privBase]> OPTIMIZE TABLE Customers;
  +-----------+-------+-----------+
 #+END_SRC
 
-* Task 3: More normalisation
-This task is theory only. You do not need to implement anything on the lab computers.
-Below a relation (table) is given, including example data.
+* More normalisation
 You can assume that ENAME and ADDRESS are atomic.
 Which normal form does it currently conform to? Normalize it to 3NF if it does not currently conform to 3NF.
+
+- Bryter med 1NF fordi:
+  - Vi mener at BDATE ikke er atomisk, fordi det ikke er spesifisert at den er atomisk, og det kan tenkes at man spørre etter hvilket år en ansatt er født, uten interesse for mnd og dag.
+
+*Forslag til 3NF-løsning*
 
 #+BEGIN_SRC text
  EMP
@@ -216,85 +328,84 @@ Which normal form does it currently conform to? Normalize it to 3NF if it does n
 |-----------+-------+---------|
 #+END_SRC
 
-* Task 4: Normalisation & Denormalisation
+* Normalisation & Denormalisation
 
-- [X] SNR :: Student number
-- [X] SNAME :: Student name
-- [X] NIN :: National identification number (Birth Number)
-- [X] HADDR :: Home address
-- [X] SADDR :: Semester address
-- [X] SPHONE :: Student phone number
-- [X] BDATE :: Birth date
-- [X] GENDER :: Gender
-- [X] GRADE :: Student grade
-- [X] FNAME :: Faculty name
-- [X] FCODE :: Faculty code
-- [X] FADDR :: Faculty adress
-- [X] FPHONE :: Faculty phone
-- [X] CYEAR :: Year course is taught
-- [X] CCODE :: Course code
-- [X] CNAME :: Course name
-- [X] CHOURS :: Course hours
-- [X] TEACHER :: Teacher name
-- [ ] SYEAR :: Progress of the studies (1st, 2nd, 3rd)
-- [X] SPROG_ID :: Study program ID
-- [X] SPROG_NAME :: Name of study program (Computing, Chemisty, etc)
-- [X] LEVEL :: Study level (Bachelor, Master, Phd)
+*Variable descriptor*
+- SNAME :: Student name
+- FNAME :: Faculty name
+- FCODE :: Faculty code
+- CYEAR :: Year course is taught
+- SNR :: Student number
+- NIN :: National identification number (Birth Number)
+- HADDR :: Home address
+- SADDR :: Semester address
+- SPHONE :: Student phone number
+- BDATE :: Birth date
+- GENDER :: Gender
+- GRADE :: Student grade
+- FADDR :: Faculty adress
+- FPHONE :: Faculty phone
+- CCODE :: Course code
+- CNAME :: Course name
+- CHOURS :: Course hours
+- TEACHER :: Teacher name
+- SPROG\_ID :: Study program ID
+- SPROG\_NAME :: Name of study program (Computing, Chemisty, etc)
+- LEVEL :: Study level (Bachelor, Master, Phd)
+- SYEAR :: Progress of the studies (1st, 2nd, 3rd)
 
-Tables
-- [X] STUDENT
-- [X] GRADES
-- [X] FACULTY
-- [X] STUDY_PROGRAM
-- [X] COURSE
-- [X] COURSE_SCHEDULE
-- [X] COURSE_ENROLLMENT
+*Tables*
+- STUDENT
+- COURSEPARTICIPANTS
+- FACULTY
+- STUDYPROGRAM
+- COURSE
+- COURSESCHEDULE
 
 #+BEGIN_SRC text
  STUDENT
-|-------+-------+-----+-------+-------+--------+--------+-------|
-| _SNR_ | SNAME | NIN | HADDR | SADDR | SPHONE | GENDER | BDATE |
-|-------+-------+-----+-------+-------+--------+--------+-------|
+|------+-------+-----+-------+-------+--------+--------+-------+-------|
+| SNR  | SNAME | NIN | HADDR | SADDR | SPHONE | GENDER | BDATE | SYEAR |
+| (PK) |       |     |       |       |        |        |       |       |
+|------+-------+-----+-------+-------+--------+--------+-------+-------|
 #+END_SRC
 
 #+BEGIN_SRC text
- GRADES
-|---------+-------+---------+-------|
-| _CCODE_ | _SNR_ | _CYEAR_ | GRADE |
-|---------+-------+---------+-------|
+ COURSEEPARTICIPANTS
+|------+-------+-------+-------|
+| SNR  | CCODE | CYEAR | GRADE |
+| (PK) | (PK)  | (PK)  |       |
+|------+-------+-------+-------|
 #+END_SRC
 
 #+BEGIN_SRC text
  FACULTY
-|---------+-------+-------+--------|
-| _FCODE_ | FNAME | FADDR | FPHONE |
-|---------+-------+-------+--------|
+|-------+-------+-------+--------|
+| FCODE | FNAME | FADDR | FPHONE |
+| (PK)  |       |       |        |
+|-------+-------+-------+--------|
 #+END_SRC
 
 #+BEGIN_SRC text
  STUDY_PROGRAM
-|------------+------------+-------+-------|
-| _SPROG_ID_ | SPROG_NAME | LEVEL | FCODE |
-|------------+------------+-------+-------|
+|----------+------------+-------+-------|
+| SPROG_ID | SPROG_NAME | LEVEL | FCODE |
+| (PK)     |            |       | (FK)  |
+|----------+------------+-------+-------|
 #+END_SRC
 
 #+BEGIN_SRC text
  COURSE
-|---------+-------+-------+----------|
-| _CCODE_ | CNAME | LEVEL | SPROG_ID |
-|---------+-------+-------+----------|
+|-------+-------+-------+----------|
+| CCODE | CNAME | LEVEL | SPROG_ID |
+| (PK)  |       |       | (FK)     |
+|-------+-------+-------+----------|
 #+END_SRC
 
 #+BEGIN_SRC text
- COURSE_SCHEDULE
-|---------+---------+---------+--------|
-| _CCODE_ | _CYEAR_ | TEACHER | CHOURS |
-|---------+---------+---------+--------|
-#+END_SRC
-
-#+BEGIN_SRC text
- COURSE_ENROLLMENT
-|-------+-------+-------|
-| _NIN_ | CCODE | CYEAR |
-|-------+-------+-------|
+ COURSESCHEDULE
+|-------+-------+---------+--------|
+| CCODE | CYEAR | TEACHER | CHOURS |
+| (PK)  |       |         |        |
+|-------+-------+---------+--------|
 #+END_SRC
