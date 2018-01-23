@@ -60,25 +60,23 @@ Vi endret databasemotoren, fikk tilbake statusmeldinger om at operasjonen var ve
 Vi ser at begge tabellene har index-type BTREE.
 
 #+BEGIN_SRC sql
-SHOW INDEX FROM Persons\G
-*************************** 1. row ***************************
-        Table: Persons
-   Non_unique: 0
-     Key_name: PRIMARY
- Seq_in_index: 1
-  Column_name: ID
-    Collation: A
-  Cardinality: 4
-     Sub_part: NULL
-       Packed: NULL
-         Null: 
-   Index_type: BTREE
-      Comment: 
-Index_comment: 
-1 row in set (0.00 sec)
-
-SHOW INDEX FROM Employees\G
-*************************** 1. row ***************************
+SHOW INDEX FROM Persons
+         Table: Persons
+    Non_unique: 0
+      Key_name: PRIMARY
+  Seq_in_index: 1
+   Column_name: ID
+     Collation: A
+   Cardinality: 4
+      Sub_part: NULL
+        Packed: NULL
+          Null: 
+    Index_type: BTREE
+       Comment: 
+ Index_comment: 
+ 1 row in set (0.00 sec)
+ 
+SHOW INDEX FROM Employees
         Table: Employees
    Non_unique: 0
      Key_name: PRIMARY
@@ -143,12 +141,11 @@ CHECK TABLE Employees;
 Se etter feil og prøv å rette feilen.
 
 #+BEGIN_SRC sql
-REPAIR TABLE Persons\G
-*************************** 1. row ***************************
+REPAIR TABLE Persons G
    Table: privBase.Persons
       Op: repair
 Msg_type: note
-Msg_text: The storage engine for the table doesn't support repair
+Msg_text: The storage engine for the table doesnt support repair
 1 row in set (0.00 sec)
 
 REPAIR TABLE Employees;
@@ -166,13 +163,13 @@ Kan enten defragmentere fysiske data, og kan oppdatere index.
 InnoDB, støtter ikke dette.
 
 #+BEGIN_SRC sql
-OPTIMIZE TABLE Persons\G
-*************************** 1. row ***************************
+OPTIMIZE TABLE Persons G
+1. row
    Table: privBase.Persons
       Op: optimize
 Msg_type: note
 Msg_text: Table does not support optimize, doing recreate + analyze instead
-*************************** 2. row ***************************
+2. row 
    Table: privBase.Persons
       Op: optimize
 Msg_type: status
