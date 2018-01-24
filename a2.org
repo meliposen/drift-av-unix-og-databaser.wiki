@@ -9,6 +9,7 @@
 
 * The Filesystem
 ** Filesystem basics
+1. 
 ** File attributes and permissions
 
 * Software installation and management
