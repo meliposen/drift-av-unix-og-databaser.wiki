@@ -1,6 +1,6 @@
 #+INCLUDE: "~/preamble/preambleNO.org"
 #+TITLE:  Dat151 - Obligatorisk 1
-#+AUTHOR: Joakim Vindenes, Torstein Levesund
+#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, Torstein Levesund
 #+DATE: 25. januar 2018
 #+OPTIONS: toc:nil
 #+ATTR_LaTeX: :center nil
@@ -320,8 +320,11 @@ What normal form does it currently conform to? Normalize it to 3NF if it does no
 You can assume that ENAME and ADDRESS are atomic.
 Which normal form does it currently conform to? Normalize it to 3NF if it does not currently conform to 3NF.
 
-- Bryter med 1NF fordi:
-  - Vi mener at BDATE ikke er atomisk, fordi det ikke er spesifisert at den er atomisk, og det kan tenkes at man spørre etter hvilket år en ansatt er født, uten interesse for mnd og dag.
+- This table conforms to 1.NF because all values are atomic
+- Also conforms to 2.NF because all non key attributes are dependant on the candidate key
+- Does not conform to 3.NF because 
+  - DNAME is given by DNUMBER which again gives DMGRSSN
+
 
 *Forslag til 3NF-løsning*
 
