@@ -1,0 +1,13 @@
+#+INCLUDE: "~/preamble/preambleNO.org"
+#+TITLE:  Dat151 - Obligatorisk 3
+#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, Torstein Levesund
+#+DATE: 5. februar 2018
+#+OPTIONS: toc:nil
+#+ATTR_LaTeX: :center nil
+#+LaTeX: \thispagestyle{empty}
+\clearpage
+
+* Task 1: NFS
+#+BEGIN_SRC sh
+firewall-cmd --zone=work --add-source=10.0.0.0/24
+#+END_SRC
