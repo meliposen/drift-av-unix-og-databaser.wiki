@@ -22,4 +22,15 @@ sudo firewall-cmd --permanent --zone=work --add-source=10.0.0.0/24
 # for nfs
 sudo firewall-cmd --zone=work --add-service=nfs
 sudo firewall-cmd --permanent --zone=work --add-service=nfs
+
+# open the firewall also for rpc-bind and mountd:
+sudo firewall-cmd --zone=work --add-service=rpc-bind
+sudo firewall-cmd --zone=work --add-service=mountd
+sudo firewall-cmd --permanent --zone=work --add-service=rpc-bind
+sudo firewall-cmd --permanent --zone=work --add-service=mountd
+
+# start NFS-server
+sudo systemctl enable nfs-server
+Created symlink from /etc/systemd/system/multi-user.target.wants/nfs-server.service to /usr/lib/systemd/system/nfs-server.service.
+
 #+END_SRC
