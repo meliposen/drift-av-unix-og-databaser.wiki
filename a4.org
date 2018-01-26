@@ -41,5 +41,15 @@ systemctl start nfs-server
 systemctl status nfs-server
 
 # legg til mappen (og alt i den) som skal deles til slutten av /etc/exports 
-echo "~/nfsshared 10.0.0.0/24 192.168.0.0/255.255.0.0(rw)" | sudo tee -a /etc/exports 
+echo "~/nfsshared 10.0.0.0/24 192.168.0.0/255.255.0.0(rw)" | sudo tee -a /etc/exports
+
+# legg til bruker med uid (og gid) 2001
+sudo useradd -u 2001 nfsuser1
+
+# sjekk at brukeren er lagt til riktig
+cat /etc/passwd
+
+# endre passsord til brukeren
+sudo passwd nfsuser1
+
 #+END_SRC
