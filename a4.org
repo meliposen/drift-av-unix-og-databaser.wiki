@@ -8,6 +8,18 @@
 \clearpage
 
 * Task 1: NFS
+
+
+
 #+BEGIN_SRC sh
-firewall-cmd --zone=work --add-source=10.0.0.0/24
+# installere nfs
+sudo yum install nfs-utils
+
+# sett opp brannmur
+sudo firewall-cmd --zone=work --add-source=10.0.0.0/24
+sudo firewall-cmd --permanent --zone=work --add-source=10.0.0.0/24
+
+# for nfs
+sudo firewall-cmd --zone=work --add-service=nfs
+sudo firewall-cmd --permanent --zone=work --add-service=nfs
 #+END_SRC
