@@ -8,8 +8,8 @@
 \clearpage
 
 * Task 1: NFS
-
-
+For this task you will need two Linux machines: one for setting up the server and the other as
+the client.
 
 #+BEGIN_SRC sh
 # installere nfs
@@ -39,10 +39,9 @@ systemctl start nfs-server
 
 # check that the server is running
 systemctl status nfs-server
+#+END_SRC
 
-# legg til mappen (og alt i den) som skal deles til slutten av /etc/exports 
-echo "~/nfsshared 10.0.0.0/24 192.168.0.0/255.255.0.0(rw)" | sudo tee -a /etc/exports
-
+#+BEGIN_SRC sh
 # legg til bruker med uid (og gid) 2001
 sudo useradd -u 2001 nfsuser1
 
@@ -51,5 +50,46 @@ cat /etc/passwd
 
 # endre passsord til brukeren
 sudo passwd nfsuser1
+#+END_SRC
+
+*Server*
+#+BEGIN_SRC sh
+# legg til mappen (og alt i den) som skal deles til slutten av /etc/exports 
+echo "/home/nfsuser1       10.0.0.68(rw,sync,no_root_squash,no_subtree_check)" | sudo tee -a /etc/exports
+
+# For å laste inn endringene i /etc/exports
+sudo exportfs -a
+
+#evt. kan man starte nfs-serveren på nytt for å få endringene til å tre i kraft
+systemctl restart nfs-server
+
+# for at nfs skal starte automatisk
+systemctl enable rpcbind.service
+systemctl enable nfs.service
+#+END_SRC
+
+RPC :: Remote Procedure Call, lytter til en port etter forespørsler om å utføre en prosedyre.
+  
+  - rw: This option gives the client computer both read and write access to the volume.
+  - sync: This option forces NFS to write changes to disk before replying. This results in a more stable and consistent environment, since the reply reflects the actual state of the remote volume.
+  - no_subtree_check: This option prevents subtree checking, which is a process where the host must check whether the file is actually still available in the exported tree for every request. This can cause many problems when a file is renamed while the client has it opened. In almost all cases, it is better to disable subtree checking.
+  - no_root_squash: By default, NFS translates requests from a root user remotely into a non-privileged user on the server. This was supposed to be a security feature by not allowing a root account on the client to use the filesystem of the host as root. This directive disables this for certain shares.
+
+*Client*
+#+BEGIN_SRC sh
+# for å mounte manuelt
+mount 10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/
+
+# legg til denne linjen i /etc/fstab for å automounte
+10.0.0.67:/home/nfsuser1/                 /home/nfsuser1/nfsmnt/  nfs     user,rw,timeo=14  0 0
 
 #+END_SRC
+
+*La klienten lage en fil og undersøk filattributtene på server*
+
+#+BEGIN_SRC sh
+[nfsuser1@localhost testdir]$ ll testfil.txt 
+-rw-rw-r--. 1 nfsuser1 nfsuser1 0 feb.   2 11:32 testfil.txt
+#+END_SRC
+
+* Task 2: LVM
