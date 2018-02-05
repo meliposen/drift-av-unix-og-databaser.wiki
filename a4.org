@@ -5,7 +5,7 @@
 #+OPTIONS: toc:nil
 #+ATTR_LaTeX: :center nil
 #+LaTeX: \thispagestyle{empty}
-#+LaTeX: \clearpage
+\clearpage
 
 * Task 1: NFS
 For this task you will need two Linux machines: one for setting up the server and the other as
@@ -176,4 +176,51 @@ sudo chown username minlvm/
 touch minlvm/fil.txt
 ls
 fil.txt
+#+END_SRC
+
+* Task 3: Logging
+
+I filen..
+#+BEGIN_SRC sh
+sudo gedit /etc/rsyslog.conf
+#+END_SRC
+..avkommenter på linjene:
+#+BEGIN_SRC sh
+# Provides TCP syslog reception
+$ModLoad imtcp
+$InputTCPServerRun 514
+#+END_SRC
+
+For å få endringene til å tre i kraft, restart rsyslog.service
+#+BEGIN_SRC sh
+sudo systemctl restart rsyslog.service
+#+END_SRC
+
+For å tillate lytting på port 514 skrur vi av firewall
+#+BEGIN_SRC sh
+sudo systemctl stop firewalld.service
+#+END_SRC
+
+Sjekk om vi lytter på port 514
+#+BEGIN_SRC sh
+netstat -atun
+#+END_SRC
+
+For å vise loggen som kommer fra bruker username
+#+BEGIN_SRC sh
+sudo cat /var/log/messages | grep "username"
+#+END_SRC
+
+* Task 4: Samba
+
+#+BEGIN_SRC sh
+# start samba
+systemctl start smb.service 
+
+# legg til unix-bruker sambauser
+sudo adduser sambauser
+sudo passwd sambauser
+
+# legg til samba-bruker
+sudo smbpasswd -a sambauser
 #+END_SRC
