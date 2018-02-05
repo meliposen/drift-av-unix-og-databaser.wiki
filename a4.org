@@ -112,3 +112,68 @@ WARNING: xfs signature detected on /dev/sda12 at offset 0. Wipe it? [y/n]: y
   Physical volume "/dev/sda11" successfully created.
   Physical volume "/dev/sda12" successfully created.
 #+END_SRC
+
+Undersøk resultatet
+
+#+BEGIN_SRC sh
+mel@localhost ~> sudo pvscan 
+[sudo] passord for mel: 
+  PV /dev/sda9                       lvm2 [2,00 GiB]
+  PV /dev/sda11                      lvm2 [2,00 GiB]
+  PV /dev/sda10                      lvm2 [2,00 GiB]
+  PV /dev/sda12                      lvm2 [2,00 GiB]
+  Total: 4 [8,00 GiB] / in use: 0 [0   ] / in no VG: 4 [8,00 GiB]
+#+END_SRC
+
+Lag logical group
+#+BEGIN_SRC sh
+mel@localhost ~> sudo vgcreate min-lvm /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
+  Volume group "min-lvm" successfully created
+#+END_SRC
+
+Sjekk at alt er ok
+#+BEGIN_SRC sh
+mel@localhost ~> sudo vgdisplay
+  --- Volume group ---
+  VG Name               min-lvm
+  System ID             
+  Format                lvm2
+  Metadata Areas        4
+  Metadata Sequence No  1
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                0
+  Open LV               0
+  Max PV                0
+  Cur PV                4
+  Act PV                4
+  VG Size               7,98 GiB
+  PE Size               4,00 MiB
+  Total PE              2044
+  Alloc PE / Size       0 / 0   
+  Free  PE / Size       2044 / 7,98 GiB
+  VG UUID               D3DIzk-pdY5-kfDU-g4tE-MsAQ-i6Uw-kufUNf
+#+END_SRC
+
+lag logical volume med størrelse 80MiB (20 extents)
+
+#+BEGIN_SRC sh
+mel@localhost ~> sudo lvcreate -l 20 -n mylvmvol min-lvm
+  Logical volume "mylvmvol" created.
+#+END_SRC
+
+Gjør lv større (5GB)
+#+BEGIN_SRC sh
+mel@localhost ~> sudo lvextend -L+5G /dev/min-lvm/mylvmvol 
+  Size of logical volume min-lvm/mylvmvol changed from 80,00 MiB (20 extents) to <5,08 GiB (1300 extents).
+  Logical volume min-lvm/mylvmvol successfully resized.
+#+END_SRC
+
+Endre eier, og lag en fil
+#+BEGIN_SRC sh
+sudo chown username minlvm/
+touch minlvm/fil.txt
+ls
+fil.txt
+#+END_SRC
