@@ -1,0 +1,158 @@
+#+INCLUDE: "~/preamble/preambleNO.org"
+#+TITLE:  Dat151 - Obligatorisk 4
+#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, John Bruhaug, Torstein Levesund
+#+DATE: 5. februar 2018
+#+OPTIONS: toc:nil
+#+ATTR_LaTeX: :center nil
+#+LaTeX: \thispagestyle{empty}
+#+LaTeX: \clearpage
+
+* Task 1: NFS
+For this task you will need two Linux machines: one for setting up the server and the other as
+the client.
+
+#+BEGIN_SRC sh
+# installere nfs
+sudo yum install nfs-utils
+
+# sett opp brannmur
+sudo firewall-cmd --zone=work --add-source=10.0.0.0/24
+sudo firewall-cmd --permanent --zone=work --add-source=10.0.0.0/24
+
+# for nfs
+sudo firewall-cmd --zone=work --add-service=nfs
+sudo firewall-cmd --permanent --zone=work --add-service=nfs
+
+# open the firewall also for rpc-bind and mountd:
+sudo firewall-cmd --zone=work --add-service=rpc-bind
+sudo firewall-cmd --zone=work --add-service=mountd
+sudo firewall-cmd --permanent --zone=work --add-service=rpc-bind
+sudo firewall-cmd --permanent --zone=work --add-service=mountd
+
+# start NFS-server
+sudo systemctl enable nfs-server
+#  Created symlink from 
+#  /etc/systemd/system/multi-user.target.wants/nfs-server.service 
+#  to /usr/lib/systemd/system/nfs-server.service.
+
+systemctl start nfs-server
+
+# check that the server is running
+systemctl status nfs-server
+#+END_SRC
+
+#+BEGIN_SRC sh
+# legg til bruker med uid (og gid) 2001
+sudo useradd -u 2001 nfsuser1
+
+# sjekk at brukeren er lagt til riktig
+cat /etc/passwd
+
+# endre passsord til brukeren
+sudo passwd nfsuser1
+#+END_SRC
+
+*Server*
+#+BEGIN_SRC sh
+# legg til mappen (og alt i den) som skal deles til slutten av /etc/exports 
+echo "/home/nfsuser1       10.0.0.68(rw,sync,no_root_squash,no_subtree_check)" | sudo tee -a /etc/exports
+
+# For å laste inn endringene i /etc/exports
+sudo exportfs -a
+
+#evt. kan man starte nfs-serveren på nytt for å få endringene til å tre i kraft
+systemctl restart nfs-server
+
+# for at nfs skal starte automatisk
+systemctl enable rpcbind.service
+systemctl enable nfs.service
+#+END_SRC
+
+RPC :: Remote Procedure Call, lytter til en port etter forespørsler om å utføre en prosedyre.
+  
+  - rw: This option gives the client computer both read and write access to the volume.
+  - sync: This option forces NFS to write changes to disk before replying. This results in a more stable and consistent environment, since the reply reflects the actual state of the remote volume.
+  - no_subtree_check: This option prevents subtree checking, which is a process where the host must check whether the file is actually still available in the exported tree for every request. This can cause many problems when a file is renamed while the client has it opened. In almost all cases, it is better to disable subtree checking.
+  - no_root_squash: By default, NFS translates requests from a root user remotely into a non-privileged user on the server. This was supposed to be a security feature by not allowing a root account on the client to use the filesystem of the host as root. This directive disables this for certain shares.
+
+*Client*
+#+BEGIN_SRC sh
+# for å mounte manuelt
+mount 10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/
+
+# legg til denne linjen i /etc/fstab for å automounte
+10.0.0.67:/home/nfsuser1/                 /home/nfsuser1/nfsmnt/  nfs     user,rw,timeo=14  0 0
+
+#+END_SRC
+
+*La klienten lage en fil og undersøk filattributtene på server*
+
+#+BEGIN_SRC sh
+[nfsuser1@localhost testdir]$ ll testfil.txt 
+-rw-rw-r--. 1 nfsuser1 nfsuser1 0 feb.   2 11:32 testfil.txt
+#+END_SRC
+
+* Task 2: LVM
+
+Når vi laget partisjonene under installasjonen av CentOS7 valgte vi filsystem xfs. For å gjøre klart til å å lage en lvm gruppe, må vi først gjøre filsystemet klart. =pvcreate= vil lage et «physical volume» og gjøre filsystemet om til =lvm2 pv=.
+
+#+BEGIN_SRC sh
+mel@localhost ~> sudo pvcreate /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
+[sudo] passord for mel: 
+WARNING: xfs signature detected on /dev/sda9 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda9.
+WARNING: xfs signature detected on /dev/sda10 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda10.
+WARNING: xfs signature detected on /dev/sda11 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda11.
+WARNING: xfs signature detected on /dev/sda12 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda12.
+  Physical volume "/dev/sda9" successfully created.
+  Physical volume "/dev/sda10" successfully created.
+  Physical volume "/dev/sda11" successfully created.
+  Physical volume "/dev/sda12" successfully created.
+#+END_SRC
+
+Undersøk resultatet
+
+#+BEGIN_SRC sh
+mel@localhost ~> sudo pvscan 
+[sudo] passord for mel: 
+  PV /dev/sda9                       lvm2 [2,00 GiB]
+  PV /dev/sda11                      lvm2 [2,00 GiB]
+  PV /dev/sda10                      lvm2 [2,00 GiB]
+  PV /dev/sda12                      lvm2 [2,00 GiB]
+  Total: 4 [8,00 GiB] / in use: 0 [0   ] / in no VG: 4 [8,00 GiB]
+#+END_SRC
+
+Lag LVM group
+#+BEGIN_SRC sh
+mel@localhost ~> sudo vgcreate min-lvm /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
+  Volume group "min-lvm" successfully created
+#+END_SRC
+
+Sjekk at alt er ok
+#+BEGIN_SRC sh
+mel@localhost ~> sudo vgdisplay
+  --- Volume group ---
+  VG Name               min-lvm
+  System ID             
+  Format                lvm2
+  Metadata Areas        4
+  Metadata Sequence No  1
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                0
+  Open LV               0
+  Max PV                0
+  Cur PV                4
+  Act PV                4
+  VG Size               7,98 GiB
+  PE Size               4,00 MiB
+  Total PE              2044
+  Alloc PE / Size       0 / 0   
+  Free  PE / Size       2044 / 7,98 GiB
+  VG UUID               D3DIzk-pdY5-kfDU-g4tE-MsAQ-i6Uw-kufUNf
+
+#+END_SRC

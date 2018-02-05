@@ -1,11 +1,11 @@
 #+INCLUDE: "~/preamble/preambleNO.org"
-#+TITLE:  Dat151 - Obligatorisk 3
-#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, Torstein Levesund
+#+TITLE:  Dat151 - Obligatorisk 4
+#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, John Bruhaug, Torstein Levesund
 #+DATE: 5. februar 2018
 #+OPTIONS: toc:nil
 #+ATTR_LaTeX: :center nil
 #+LaTeX: \thispagestyle{empty}
-\clearpage
+#+LaTeX: \clearpage
 
 * Task 1: NFS
 For this task you will need two Linux machines: one for setting up the server and the other as
@@ -93,3 +93,22 @@ mount 10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/
 #+END_SRC
 
 * Task 2: LVM
+
+Når vi laget partisjonene under installasjonen av CentOS7 valgte vi filsystem xfs. For å gjøre klart til å å lage en lvm gruppe, må vi først gjøre filsystemet klart. =pvcreate= vil lage et «physical volume» og gjøre filsystemet om til =lvm2 pv=.
+
+#+BEGIN_SRC sh
+mel@localhost ~> sudo pvcreate /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
+[sudo] passord for mel: 
+WARNING: xfs signature detected on /dev/sda9 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda9.
+WARNING: xfs signature detected on /dev/sda10 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda10.
+WARNING: xfs signature detected on /dev/sda11 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda11.
+WARNING: xfs signature detected on /dev/sda12 at offset 0. Wipe it? [y/n]: y
+  Wiping xfs signature on /dev/sda12.
+  Physical volume "/dev/sda9" successfully created.
+  Physical volume "/dev/sda10" successfully created.
+  Physical volume "/dev/sda11" successfully created.
+  Physical volume "/dev/sda12" successfully created.
+#+END_SRC
