@@ -1,15 +1,13 @@
 #+INCLUDE: "~/preamble/preambleNO.org"
 #+TITLE:  Dat151 - Obligatorisk 4
 #+AUTHOR: Joakim Vindenes, Thomas Bjertnes, John Bruhaug, Torstein Levesund
-#+DATE: 5. februar 2018
+#+DATE: 8. februar 2018
 #+OPTIONS: toc:nil
 #+ATTR_LaTeX: :center nil
 #+LaTeX: \thispagestyle{empty}
-\clearpage
+#+LaTeX: \clearpage
 
 * Task 1: NFS
-For this task you will need two Linux machines: one for setting up the server and the other as
-the client.
 
 #+BEGIN_SRC sh
 # installere nfs
@@ -55,7 +53,8 @@ sudo passwd nfsuser1
 *Server*
 #+BEGIN_SRC sh
 # legg til mappen (og alt i den) som skal deles til slutten av /etc/exports 
-echo "/home/nfsuser1       10.0.0.68(rw,sync,no_root_squash,no_subtree_check)" | sudo tee -a /etc/exports
+echo "/home/nfsuser1 10.0.0.68(rw,sync,no_root_squash,no_subtree_check)" | 
+sudo tee -a /etc/exports
 
 # For å laste inn endringene i /etc/exports
 sudo exportfs -a
@@ -69,11 +68,11 @@ systemctl enable nfs.service
 #+END_SRC
 
 RPC :: Remote Procedure Call, lytter til en port etter forespørsler om å utføre en prosedyre.
-  
-  - rw: This option gives the client computer both read and write access to the volume.
-  - sync: This option forces NFS to write changes to disk before replying. This results in a more stable and consistent environment, since the reply reflects the actual state of the remote volume.
-  - no_subtree_check: This option prevents subtree checking, which is a process where the host must check whether the file is actually still available in the exported tree for every request. This can cause many problems when a file is renamed while the client has it opened. In almost all cases, it is better to disable subtree checking.
-  - no_root_squash: By default, NFS translates requests from a root user remotely into a non-privileged user on the server. This was supposed to be a security feature by not allowing a root account on the client to use the filesystem of the host as root. This directive disables this for certain shares.
+ 
+  - *=rw=* :: Client has read and write access to the volume.
+  - *=sync=* :: Forces NFS to write changes to disk before replying. This results in a more stable and consistent environment, since the reply reflects the actual state of the remote volume.
+  - *=no_subtree_check=* :: Prevents subtree check; the process where the host checks if the file is still available in the exported tree for every request. This action can cause problems when a file is renamed while the client has it opened.
+  - *=no_root_squash=* :: By default, NFS translates requests from a root user remotely into a non-privileged user on the server. This was supposed to be a security feature by not allowing a root account on the client to use the filesystem of the host as root. This directive disables this for certain shares.
 
 *Client*
 #+BEGIN_SRC sh
@@ -81,8 +80,7 @@ RPC :: Remote Procedure Call, lytter til en port etter forespørsler om å utfø
 mount 10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/
 
 # legg til denne linjen i /etc/fstab for å automounte
-10.0.0.67:/home/nfsuser1/                 /home/nfsuser1/nfsmnt/  nfs     user,rw,timeo=14  0 0
-
+10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/ nfs user,rw,timeo=14  0 0
 #+END_SRC
 
 *La klienten lage en fil og undersøk filattributtene på server*
@@ -94,19 +92,10 @@ mount 10.0.0.67:/home/nfsuser1/ /home/nfsuser1/nfsmnt/
 
 * Task 2: LVM
 
-Når vi laget partisjonene under installasjonen av CentOS7 valgte vi filsystem xfs. For å gjøre klart til å å lage en lvm gruppe, må vi først gjøre filsystemet klart. =pvcreate= vil lage et «physical volume» og gjøre filsystemet om til =lvm2 pv=.
+For å gjøre klart til å å lage en lvm-gruppe, må vi først gjøre filsystemet klart. =pvcreate= vil lage et «physical volume» og gjøre filsystemet om til =lvm2 pv=.
 
 #+BEGIN_SRC sh
-mel@localhost ~> sudo pvcreate /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
-[sudo] passord for mel: 
-WARNING: xfs signature detected on /dev/sda9 at offset 0. Wipe it? [y/n]: y
-  Wiping xfs signature on /dev/sda9.
-WARNING: xfs signature detected on /dev/sda10 at offset 0. Wipe it? [y/n]: y
-  Wiping xfs signature on /dev/sda10.
-WARNING: xfs signature detected on /dev/sda11 at offset 0. Wipe it? [y/n]: y
-  Wiping xfs signature on /dev/sda11.
-WARNING: xfs signature detected on /dev/sda12 at offset 0. Wipe it? [y/n]: y
-  Wiping xfs signature on /dev/sda12.
+sudo pvcreate /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
   Physical volume "/dev/sda9" successfully created.
   Physical volume "/dev/sda10" successfully created.
   Physical volume "/dev/sda11" successfully created.
@@ -114,10 +103,8 @@ WARNING: xfs signature detected on /dev/sda12 at offset 0. Wipe it? [y/n]: y
 #+END_SRC
 
 Undersøk resultatet
-
 #+BEGIN_SRC sh
-mel@localhost ~> sudo pvscan 
-[sudo] passord for mel: 
+sudo pvscan 
   PV /dev/sda9                       lvm2 [2,00 GiB]
   PV /dev/sda11                      lvm2 [2,00 GiB]
   PV /dev/sda10                      lvm2 [2,00 GiB]
@@ -127,13 +114,13 @@ mel@localhost ~> sudo pvscan
 
 Lag logical group
 #+BEGIN_SRC sh
-mel@localhost ~> sudo vgcreate min-lvm /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
+sudo vgcreate min-lvm /dev/sda9 /dev/sda10 /dev/sda11 /dev/sda12
   Volume group "min-lvm" successfully created
 #+END_SRC
 
 Sjekk at alt er ok
 #+BEGIN_SRC sh
-mel@localhost ~> sudo vgdisplay
+sudo vgdisplay
   --- Volume group ---
   VG Name               min-lvm
   System ID             
@@ -157,16 +144,16 @@ mel@localhost ~> sudo vgdisplay
 #+END_SRC
 
 lag logical volume med størrelse 80MiB (20 extents)
-
 #+BEGIN_SRC sh
-mel@localhost ~> sudo lvcreate -l 20 -n mylvmvol min-lvm
+sudo lvcreate -l 20 -n mylvmvol min-lvm
   Logical volume "mylvmvol" created.
 #+END_SRC
 
 Gjør lv større (5GB)
 #+BEGIN_SRC sh
-mel@localhost ~> sudo lvextend -L+5G /dev/min-lvm/mylvmvol 
-  Size of logical volume min-lvm/mylvmvol changed from 80,00 MiB (20 extents) to <5,08 GiB (1300 extents).
+sudo lvextend -L+5G /dev/min-lvm/mylvmvol 
+  Size of logical volume min-lvm/mylvmvol changed from 
+  80,00 MiB (20 extents) to <5,08 GiB (1300 extents).
   Logical volume min-lvm/mylvmvol successfully resized.
 #+END_SRC
 
@@ -179,12 +166,30 @@ fil.txt
 #+END_SRC
 
 * Task 3: Logging
+*Server*
 
-I filen..
+To log to remote server edit =/etc/rsyslog.conf=...
+#+BEGIN_SRC sh
+sudo emacs /etc/rsyslog.conf
+#+END_SRC
+...and add...
+#+BEGIN_EXAMPLE
+*.*         @@10.0.0.67:514
+#+END_EXAMPLE
+...to allow loggig to remote host =10.0.0.67= via port =514=.
+
+Restart rsyslog
+#+BEGIN_SRC sh
+sudo systemctl restart rsyslog.service
+#+END_SRC
+
+*Client*
+
+I filen...
 #+BEGIN_SRC sh
 sudo gedit /etc/rsyslog.conf
 #+END_SRC
-..avkommenter på linjene:
+..avkommenter på linjene (for tcp, på port 514):
 #+BEGIN_SRC sh
 # Provides TCP syslog reception
 $ModLoad imtcp
@@ -217,10 +222,84 @@ sudo cat /var/log/messages | grep "username"
 # start samba
 systemctl start smb.service 
 
-# legg til unix-bruker sambauser
+# add unix-user sambauser
 sudo adduser sambauser
 sudo passwd sambauser
 
-# legg til samba-bruker
+# add samba-user
 sudo smbpasswd -a sambauser
 #+END_SRC
+
+#+BEGIN_SRC sh
+# disable SElinux
+sudo emacs /etc/sysconfig/selinux
+#+END_SRC
+In the file, change the line =SELINUX=enforcing= to =SELINUX=disabled= and restart the machine for these changes to take effect
+
+** Sharing files between Linux machines. 
+- On the server: configure Samba to share a directory with the client.
+#+BEGIN_SRC sh
+sudo emacs /etc/samba/smb.conf
+#+END_SRC
+                                                                      
+We you want to create files and directories with group=rw permissions. We set  parameter create- and directory mask to 0775. By not defining =hosts allow= and =hosts deny=, we allow all hosts.
+
+#+BEGIN_EXAMPLE
+[global]
+       workgroup = WORKGROUP
+       security = User
+
+[foo]
+      path = /home/sambauser
+      read only = no                            
+      create mask = 0775
+      directory mask = 0775
+
+# NOTE: Whenever you modify this file you should run the command                                  
+# "testparm" to check that you have not made any basic syntactic                                  
+# errors. 
+#+END_EXAMPLE
+
+Note: Disabling SElinux, and setting =... mask = 0775= is not very secure. Increase the level of security as much as possible in a production environment. 
+
+#+BEGIN_SRC sh
+# restart samba
+systemctl restart smb.service 
+#+END_SRC
+
+- On the client: mount the shared directory using Samba.
+#+BEGIN_SRC sh
+sudo mount -t cifs //10.0.0.67/foo /home/user/sambadir \
+-o user=sambauser,password=1,uid=user,gid=user,workgroup=WORKGROUP
+#+END_SRC
+
+- On the client: copy some files to and from the server. 
+We copied a file to the share
+#+BEGIN_SRC sh
+cp .bashrc ~/sambadir/
+#+END_SRC
+
+We copied a file from the share
+#+BEGIN_SRC sh
+cp ~/sambadir/hallo.txt ~/DAT151/Assignment5/
+#+END_SRC
+
+** Sharing files between a Linux machine and a Windows machine. 
+*Set up a shared folder on the Windows machine. Mount this folder on the Linux machine. On the Linux machine, copy some files to and from the shared Windows folder.*
+#+BEGIN_SRC sh
+sudo mount -t cifs //10.0.0.67/foo /home/user/windowssambadir \
+-o user=widowssambauser,password=win1
+
+# Copy a file to the share
+cp .bashrc ~/sambadir/
+
+# Copy a file from the share
+cp ~/sambadir/hallo.txt ~/DAT151/Assignment5/
+#+END_SRC
+
+*Set up a shared folder on the Linux machine. Mount this folder on the Windows machine. On the Windows machine, copy some files to and from the Linux Samba directory.*
+#+BEGIN_example
+net use C: \\10.0.0.69\one  /PERSISTENT:YES
+#+END_example
+
+We used a file commander to copy files to and from the mounted folder.
