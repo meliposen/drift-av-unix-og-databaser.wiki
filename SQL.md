@@ -52,10 +52,10 @@ INSERT INTO Customers (
     Country)
     VALUES (
         'Cardinal', 
-        'Tom B. Erichsen', 
-        'Skagen 21', 
-        'Stavanger', 
-        '4006', 
+        'Tom', 
+        'Vei 1', 
+        'Bergen', 
+        '5000', 
         'Norway');
 
 -- show the whole table
