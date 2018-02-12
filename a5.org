@@ -1,0 +1,104 @@
+#+INCLUDE: "~/preamble/preambleNO.org"
+#+TITLE:  Dat151 - Obligatorisk 5
+#+AUTHOR: Joakim Vindenes, Thomas Bjertnes, John Bruhaug, Torstein Levesund
+#+DATE: 15. februar 2018
+#+OPTIONS: toc:nil
+#+ATTR_LaTeX: :center nil
+#+LaTeX: \thispagestyle{empty}
+#+LaTeX: \clearpage
+
+* Performance
+-- Note 1: Queries are changed from what was given in the assignment to the equivalent names we used in our database
+
+-- Note 2: No station called ‘Sandviken’ was generated as test dataset changing name to ‘Evanger’ in query
+
+
+** Retrieve a list over car owners and time of passing:
+#+BEGIN_SRC sql
+SELECT SQL_NO_CACHE c.oname, p.time_stamp   
+FROM car c, passing p 
+WHERE p.regno = c.regno;
+#+END_SRC
+
+Result from profiling:
+#+BEGIN_EXAMPLE
+Duration: 0.05381775
+#+END_EXAMPLE
+
+Result from explain:
+#+BEGIN_SRC sql
+explain SELECT SQL_NO_CACHE c.oname, p.time_stamp    
+FROM car c, passing p  
+WHERE p.regno = c.regno
+
+ *************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: c
+         type: ALL
+possible_keys: PRIMARY
+          key: NULL
+      key_len: NULL
+          ref: NULL
+         rows: 3000
+        Extra: 
+ *************************** 2. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: p
+         type: ref
+possible_keys: PRIMARY
+          key: PRIMARY
+      key_len: 28
+          ref: tolldb.c.regno
+         rows: 1
+        Extra: Using index
+2 rows in set (0.00 sec)
+#+END_SRC
+
+
+
+*** Improve the speed by denormalizing
+
+Since we are doing a join of car and passing in the query the obvious thing to do is to make all the data needed for this query available in one table. One solution for this is to put name from the car table in passing like so:
+
+#+BEGIN_EXAMPLE
+passing
+|-------+-----------+---------+------|
+| regno | timestamp | station | name |
+|-------+-----------+---------+------|
+#+END_EXAMPLE
+
+This denormalization violates:
+- 2.NF because name is only dependant on regno and not on timestamp
+- 3.NF because it violates 2.NF.
+
+*Test*
+
+Create a copy of the table in the database (copy with indexes and triggers, using LIKE)
+#+BEGIN_SRC sql
+CREATE TABLE passing_dn LIKE passing; 
+INSERT passing_dn SELECT * FROM passing;
+#+END_SRC
+
+Add name of car owner to the table =passing_dn= (if not all car owners where named Olsen we would have to match regno and name, and then put them it into the new field in the correct position.)
+
+#+BEGIN_SRC sql
+-- add field oname
+alter table passing_dn add column oname varchar(7);
+-- add Olsen to all rows
+update passing_dn set oname = 'Olsen';
+#+END_SRC
+
+#+BEGIN_SRC sql
+Duration: 0.04582150
+   Query: SELECT SQL_NO_CACHE oname, time_stamp    FROM passing_dn p
+#+END_SRC
+
+We now have improved the speed by =0.00799625= seconds.
+
+** Improve the speed by Using indexes
+
+From the explain done initially it seems like our database is not using indexes on the car table, even though it has indexes on the primary key regno. We could here force the database to use them, however this table is relatively small (for now) and the dbms has chosen to not use the existing probably because the query in question is estimated to be a large part of the car table.
+
+
