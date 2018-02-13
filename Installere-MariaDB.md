@@ -77,3 +77,11 @@ pid-file=/var/run/mariadb/mariadb.pid
 # log-error=/var/log/mysql-error.log
 # pid-file=/var/run/mysqld/mysqld.pid
 ```
+
+Profiling (clear history)
+```
+SET @@profiling = 0;
+SET @@profiling_history_size = 0;
+SET @@profiling_history_size = 100; 
+SET @@profiling = 1;
+```
