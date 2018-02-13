@@ -12,7 +12,6 @@
 
 -- Note 2: No station called ‘Sandviken’ was generated as test dataset changing name to ‘Evanger’ in query
 
-
 ** Retrieve a list over car owners and time of passing:
 #+BEGIN_SRC sql
 SELECT SQL_NO_CACHE c.oname, p.time_stamp   
@@ -22,8 +21,38 @@ WHERE p.regno = c.regno;
 
 Result from profiling:
 #+BEGIN_EXAMPLE
+show profiles;
 Duration: 0.05381775
 #+END_EXAMPLE
+
+Result
+#+BEGIN_SRC sql
+show profile;
++----------------------+----------+
+| Status               | Duration |
++----------------------+----------+
+| starting             | 0.000089 |
+| checking permissions | 0.000010 |
+| checking permissions | 0.000007 |
+| Opening tables       | 0.000035 |
+| After opening tables | 0.000010 |
+| System lock          | 0.000009 |
+| Table lock           | 0.000011 |
+| init                 | 0.000044 |
+| optimizing           | 0.000023 |
+| statistics           | 0.000044 |
+| preparing            | 0.000040 |
+| executing            | 0.000008 |
+| Sending data         | 0.052432 |
+| end                  | 0.000007 |
+| query end            | 0.000007 |
+| closing tables       | 0.000002 |
+| Unlocking tables     | 0.000007 |
+| freeing items        | 0.000005 |
+| updating status      | 0.000007 |
+| cleaning up          | 0.000002 |
++----------------------+----------+
+#+END_SRC
 
 Result from explain:
 #+BEGIN_SRC sql
@@ -51,12 +80,10 @@ possible_keys: PRIMARY
           key: PRIMARY
       key_len: 28
           ref: tolldb.c.regno
-         rows: 1
+         rows: 16
         Extra: Using index
 2 rows in set (0.00 sec)
 #+END_SRC
-
-
 
 *** Improve the speed by denormalizing
 
@@ -91,14 +118,40 @@ update passing_dn set oname = 'Olsen';
 #+END_SRC
 
 #+BEGIN_SRC sql
-Duration: 0.04582150
+Duration: 0.04487195
    Query: SELECT SQL_NO_CACHE oname, time_stamp    FROM passing_dn p
 #+END_SRC
 
-We now have improved the speed by =0.00799625= seconds.
+#+BEGIN_SRC sql
++----------------------+----------+
+| Status               | Duration |
++----------------------+----------+
+| starting             | 0.000076 |
+| checking permissions | 0.000013 |
+| Opening tables       | 0.000030 |
+| After opening tables | 0.000010 |
+| System lock          | 0.000008 |
+| Table lock           | 0.000011 |
+| init                 | 0.000023 |
+| optimizing           | 0.000013 |
+| statistics           | 0.000022 |
+| preparing            | 0.000025 |
+| executing            | 0.000007 |
+| Sending data         | 0.044600 |
+| end                  | 0.000008 |
+| query end            | 0.000004 |
+| closing tables       | 0.000004 |
+| Unlocking tables     | 0.000007 |
+| freeing items        | 0.000004 |
+| updating status      | 0.000006 |
+| cleaning up          | 0.000002 |
++----------------------+----------+
+19 rows in set (0.00 sec)
+#+END_SRC
+
+We now have improved the speed by =0.0089458= seconds, mostly when sending data.
 
 ** Improve the speed by Using indexes
 
 From the explain done initially it seems like our database is not using indexes on the car table, even though it has indexes on the primary key regno. We could here force the database to use them, however this table is relatively small (for now) and the dbms has chosen to not use the existing probably because the query in question is estimated to be a large part of the car table.
-
 
